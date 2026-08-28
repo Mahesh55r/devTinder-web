@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 const Login = () => {
   const [emailId, setEmailId] = useState("mahesh@gmail.com");
   const [password, setPassword] = useState("Mahesh@123");
+  const [error, setError] = useState('')
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -26,7 +27,7 @@ const Login = () => {
       dispatch(addUser(res.data));
       return navigate("/");
     } catch (err) {
-      console.error(err);
+      setError(err.response.data)
     }
   };
 
@@ -64,6 +65,7 @@ const Login = () => {
               />
             </fieldset>
           </div>
+          <div className="text-[14px] text-[#DC2626] font-normal">{error}</div>
           <div className="card-actions justify-center">
             <button className="btn btn-primary" onClick={handleLogin}>
               Login
