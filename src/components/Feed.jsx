@@ -1,9 +1,34 @@
-import React from 'react'
+import axios from "axios";
+import React, { useEffect } from "react";
+import { BASE_URL } from "../constants";
+import { useDispatch, useSelector } from "react-redux";
+import { addFeed } from "../utils/feedReducer";
+import UserCard from "./userCard";
 
 const Feed = () => {
-  return (
-    <div>Feed</div>
-  )
-}
+  const dispatch = useDispatch();
+  const feed = useSelector((store) => store.feed);
 
-export default Feed
+
+  const fetchFeed = async () => {
+    if (feed) return;
+    try {
+      const res = await axios.get(BASE_URL + "/feed", {
+        withCredentials: true,
+      });
+      dispatch(addFeed(res.data.data));
+    } catch (err) {}
+  };
+
+  useEffect(() => {
+    fetchFeed();
+  }, []);
+
+  return feed && (
+    <div className="flex items-cneter justify-center">
+      <UserCard data={feed[0]} />
+    </div>
+  )
+};
+
+export default Feed;
