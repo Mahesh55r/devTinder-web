@@ -5,6 +5,7 @@ import Footer from "./Footer";
 import { BASE_URL } from "../constants";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import { addUser } from "../utils/userReducers";
 
 const Body = () => {
   const dispatch = useDispatch();
@@ -31,11 +32,19 @@ const Body = () => {
   }, []);
 
   return (
-    <div>
+      <div className="h-screen flex flex-col">
+    <div className="shrink-0">
       <Navbar />
+    </div>
+
+    <main className="flex-1 min-h-0 overflow-y-auto">
       <Outlet />
+    </main>
+
+    <div className="shrink-0">
       <Footer />
     </div>
+  </div>
   );
 };
 

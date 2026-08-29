@@ -26,11 +26,7 @@ const Navbar = () => {
           <Link to={'/'} className="btn btn-ghost text-xl">DevTinder</Link>
         </div>
         <div className="flex gap-2">
-          {/* <input
-            type="text"
-            placeholder="Search"
-            className="input w-24 md:w-auto"
-          /> */}
+       
           {user &&
           <div className="dropdown dropdown-end mx-5">
             <div
@@ -41,7 +37,8 @@ const Navbar = () => {
               <div className="w-10 rounded-full">
                 <img
                   alt="Tailwind CSS Navbar component"
-                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                  // src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                  src={user?.photoUrl}
                 />
               </div>
             </div>
