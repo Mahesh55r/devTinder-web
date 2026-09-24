@@ -23,16 +23,16 @@ const Connections = () => {
 
   if (!connections) return;
 
-  if (connections.length === 0) <h1>No Connections</h1>;
+  if (connections?.length === 0) <h1>No Connections Found</h1>;
 
   return (
     <div className=" text-center my-10">
       <h1 className="text-bold text-3xl text-white">Connections</h1>
       {connections.map((connection) => {
-        const { firstName, lastName, photoUrl, age, gender, about } =
+        const {_id, firstName, lastName, photoUrl, age, gender, about } =
           connection;
         return (
-          <div className="flex m-4 p-4 rounded-lg bg-base-200 w-1/2 mx-auto">
+          <div key={_id} className="flex m-4 p-4 rounded-lg bg-base-200 w-1/2 mx-auto">
             <div>
               <img
                 alt="photo"
