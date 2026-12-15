@@ -22,9 +22,18 @@ const Feed = () => {
   useEffect(() => {
     fetchFeed();
   }, []);
+
+  if(feed && feed.length === 0) {
+    return (
+      <div className="flex items-center justify-center">
+        <p>No more users to show</p>
+      </div>
+    );
+  }
+
   return (
     feed && (
-      <div className="flex items-cneter justify-center">
+      <div className="flex items-center justify-center">
         <UserCard data={feed[0]} />
       </div>
     )
